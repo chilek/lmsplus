@@ -1,87 +1,126 @@
-##  Katalog produktów
+## Katalog produktów
 
-Prowadzenie ewidencji magazynowej opiera się na tworzeniu odpowiednich dokumentów magazynowych obrazujących przychody i rozchody towaru w magazynach. Na każdym dokumencie, który będziemy wystawiać, musimy umieścić listę produktów, których rozchód lub przychód dokumentujemy. Żeby dodać produkt do listy produktów w dokumencie musimy wybrać go z listy produktów, która to lista pochodzi z katalogu produktów. Zatem można powiedzieć, że jeśli produktu nie ma w katalogu produktów to nie może on zostać dodany do dokumentu magazynowego.
+Dokumenty magazynowe rejestrują przychody i rozchody towarów. Na dokumentach można umieszczać wyłącznie produkty z katalogu produktów.
 
-##### Czym jest produkt w katalogu produktów.
+##### Czym jest produkt w katalogu produktów?
 
 Produkt można traktować jako opis cech towaru, tzw. kartę towaru.
 
-![](https://www.chilan.com/lms-plus/screenshots/warehouse/wh-9.png)
+![Informacje o produkcie](https://www.chilan.com/lms-plus/screenshots/warehouse/wh-9.png)
 
-Istnienie produktu w katalogu stanowi pewnego rodzaju deklarację z naszej strony, że produkt będziemy chcieli ewidencjonować. To, że produkt znajduje się w katalogu produktów nie oznacza, że podlega ewidencji. Podlegać jej zaczyna dopiero kiedy zostanie wprowadzony na magazyn dokumentem przyjęcia (PZ lub BO). Wtedy jego określona ilość, po określonej cenie, zostaje dodana do określonego magazynu. Wtedy też może być poddany kolejnym procesom magazynowym.
+Utworzenie produktu w katalogu oznacza, że zamierzamy prowadzić jego ewidencję. Samo dodanie produktu lub jego egzemplarzy do katalogu nie oznacza przyjęcia ich na stan magazynowy. Ewidencja magazynowa rozpoczyna się od przyjęcia produktu dokumentem [PZ (przyjęcie zewnętrzne)](dokument_pz.md) lub [BO (bilans otwarcia)](bilans_otwarcia.md). Wówczas określona ilość produktu, po określonej cenie, zostaje przyjęta do konkretnego magazynu.
 
-W magazynie możemy wyróżnić dwa typy produktów:
-- produkt z egzemplarzami
-- produkt bez egzemplarzy
+##### Rodzaje produktów i sposoby ich ewidencjonowania
 
-Dodatkowo produkt może być:
-- powiązany z osprzętem sieciowym
-- niepowiązany z osprzętem sieciowym
+W Magazynie wyróżniamy dwa typy produktów:
 
-**Uwaga!**
-- Jeśli podczas tworzenia pierwszego dokumentu przyjęcia (PZ lub BO) produkt nie miał przypisanych egzemplarzy, to ten produkt przez cały czas użytkowania w magazynie będzie widziany jako produkt bez egzemplarzy,
-- Jeśli podczas tworzenia pierwszego dokumentu przyjęcia (PZ lub BO) produkt miał przypisane egzemplarze, to ten produkt przez cały czas użytkowania w magazynie będzie widziany jako produkt z egzemplarzami.
+- produkt bez egzemplarzy – ewidencjonujemy ilość towaru, bez rozróżniania poszczególnych sztuk;
+- produkt z egzemplarzami – ewidencjonujemy poszczególne egzemplarze towaru, np. urządzenia identyfikowane na podstawie numerów seryjnych.
 
-##### Produkty powiązane z osprzętem sieciowym (produkty z egzemplarzami)
+Produkt z egzemplarzami może dodatkowo być powiązany z osprzętem sieciowym (OS) w LMS+, ale nie musi.
 
-Istotę tego typu produktów opisują następujące artykuły:
+| Wariant | Co ewidencjonujemy? | Przykładowe zastosowanie |
+| --- | --- | --- |
+| Produkt bez egzemplarzy | Ilość produktu | Kable, złączki, haki |
+| Produkt z egzemplarzami niepowiązany z OS | Poszczególne egzemplarze | Urządzenia sprzedawane klientom, których nie ewidencjonujemy w OS |
+| Produkt z egzemplarzami powiązany z OS | Poszczególne egzemplarze, z możliwością powiązania ich z urządzeniami sieciowymi | Routery, ONT i inne urządzenia ewidencjonowane również w OS |
 
-[Czym jest synchronizacja?](synchronizacja_wyjasnienie.md)
+Przykłady mają charakter pomocniczy. Ten sam rodzaj towaru (np. router) może być ewidencjonowany na różne sposoby, zależnie od potrzeb przedsiębiorstwa.
 
-[Synchronizacja masowa](synchronizacja_masowa.md)
+Instrukcje tworzenia produktów:
 
-[Synchronizacja selektywna](synchronizacja_selektywna.md)
+- [Tworzenie produktu bez egzemplarzy](produkt_bez_egz.md)
+- [Tworzenie produktu z egzemplarzami niepowiązanego z OS](produkt_z_egz.md)
+- [Tworzenie produktu powiązanego z OS](produkt_z_egz_os.md)
 
-Produkty powiązane z osprzętem sieciowym są zawsze produktami z egzemplarzami.
+Producentów, grupy, jednostki miar i prefiksy opisuje artykuł [Słowniki](slowniki.md). Zasady definiowania cen dla produktu opisuje artykuł [Ceny sprzedaży produktów](ceny_sprzedazy.md).
 
-##### Produkty z egzemplarzami
+##### Pierwsze przyjęcie produktu na magazyn
 
-Istotę tego typu produktów opisują następujące artykuły:
+**Uwaga!** Pierwsze przyjęcie produktu na magazyn decyduje o sposobie jego dalszego ewidencjonowania:
 
-[Czym jest synchronizacja?](synchronizacja_wyjasnienie.md)
+- Jeśli podczas tworzenia pierwszego dokumentu przyjęcia (PZ lub BO) produkt nie miał przypisanych egzemplarzy, przez cały czas użytkowania w magazynie będzie traktowany jako produkt bez egzemplarzy.
+- Jeśli podczas tworzenia pierwszego dokumentu przyjęcia (PZ lub BO) produkt miał przypisane egzemplarze, przez cały czas użytkowania w magazynie będzie traktowany jako produkt z egzemplarzami.
 
-[Synchronizacja masowa](synchronizacja_masowa.md)
+Dlatego, jeżeli chcemy ewidencjonować poszczególne egzemplarze produktu, należy dodać je do katalogu przed pierwszym przyjęciem produktu na stan magazynowy i przyjąć na stan właśnie te egzemplarze.
 
-[Synchronizacja selektywna](synchronizacja_selektywna.md)
+##### Dlaczego przy produkcie nie ma przycisku „+”?
 
-Produkt z egzemplarzami może być powiązany z osprzętem sieciowym, ale nie musi.
+Przycisk „+” przy produkcie w katalogu produktów służy do dodawania jego egzemplarzy. Jeżeli produkt został przyjęty na magazyn jako produkt bez egzemplarzy, możliwość dodawania egzemplarzy zostaje zablokowana. Samo wyczerpanie stanu magazynowego nie zmienia sposobu ewidencjonowania produktu.
 
-[Tworzenie produktu z egzemplarzami niepowiązanego z OS](produkt_z_egz.md)
+##### Jak rozpocząć ewidencjonowanie egzemplarzy produktu, który był dotychczas ewidencjonowany bez egzemplarzy?
 
-##### Produkty bez egzemplarzy
+Jeżeli kolejne dostawy produktu chcemy ewidencjonować z egzemplarzami, zalecane jest następujące postępowanie:
 
-[Tworzenie produktu bez egzemplarzy](produkt_bez_egz.md)
+1. Pozostawić dotychczasowy produkt w katalogu bez zmian.
+2. Utworzyć nowy produkt z odróżniającą nazwą i symbolem (np. z dopiskiem „z egzemplarzami” w nazwie).
+3. Dodać egzemplarze nowego produktu za pomocą przycisku „+”, uzupełniając ich dane, np. numery seryjne.
+4. Przyjąć utworzone egzemplarze na magazyn odpowiednim dokumentem przyjęcia.
+5. Kolejne dostawy przyjmować na nowo utworzony produkt, pamiętając o dodawaniu egzemplarzy.
 
-Przykład: Chcemy prowadzić sprzedaż produktu o nazwie 'RouterA'. Zakładamy że sprzedając klientowi router nie interesuje nas, który egzemplarz dostanie. Ważne żeby to był router 'RouterA'. W takim przypadku tworzymy produkt bez egzemplarzy. Dla takiego typu produktu w magazynie nigdzie nie zostanie przechowana informacja jaki SN miał 'RouterA' kupiony przez klienta.
+Towar pozostający na stanie pod dotychczasową pozycją należy wydawać bez wskazywania egzemplarzy. Po wyczerpaniu jego stanu nie należy wykorzystywać tej pozycji przy kolejnych dostawach. Pozwala to zachować dotychczasową historię operacji magazynowych.
 
-Produkt bez egzemplarzy stosujemy również dla towaru takiego jak kable, złączki, haki, etc.
+**Uwaga!** Symbol produktu nie podlega edycji po jego zapisaniu, a po wykorzystaniu produktu w dokumentach magazynowych jego nazwa również nie jest dostępna do edycji w MAG. Dlatego odróżniającą nazwę i symbol należy nadać nowemu produktowi.
+
+##### Produkty powiązane z osprzętem sieciowym (OS)
+
+Produkty powiązane z OS są zawsze produktami z egzemplarzami. Powiązanie pozwala połączyć ewidencję magazynową z ewidencją urządzeń sieciowych w LMS+.
+
+Indywidualne dodawanie pozycji i tworzenie powiązań jest możliwe zarówno z Magazynu (MAG) do OS, jak i z OS do MAG. Nie trzeba rozpoczynać ewidencji urządzenia po określonej stronie. Po zapewnieniu wymaganych powiązań producenta i modelu można dodać egzemplarz produktu do OS jako urządzenie sieciowe lub urządzenie sieciowe do MAG jako egzemplarz produktu, wykorzystując jego dane identyfikacyjne.
+
+##### Hierarchia powiązań Magazynu z osprzętem sieciowym
+
+| Magazyn (MAG) | Powiązanie | Osprzęt sieciowy (OS) |
+| --- | :---: | --- |
+| Producent | ↔ | Producent urządzeń |
+| Produkt | ↔ | Model urządzenia |
+| Egzemplarz produktu | ↔ | Urządzenie sieciowe |
+
+![Hierarchia powiązań MAG i OS](https://www.chilan.com/lms-plus/screenshots/warehouse/hierarchia-mag-os.png)
+
+Powiązania mają charakter hierarchiczny: najpierw należy zapewnić powiązanie producenta, następnie produktu z modelem, a dopiero później egzemplarza z urządzeniem sieciowym. Można je tworzyć podczas dodawania pozycji lub później, z uwzględnieniem wymagań systemu.
+
+Przykładowo, jeżeli producent i model są już zdefiniowani i powiązani w obu częściach LMS+, kolejne urządzenie tego modelu można wprowadzić w OS i dodać do egzemplarzy odpowiedniego produktu w MAG. Można również rozpocząć od dodania egzemplarza w MAG i utworzyć na jego podstawie urządzenie w OS.
+
+Jeżeli opcja dodania urządzenia do MAG nie jest dostępna, przyczynę można sprawdzić w formularzu Magazyn → Synchronizacja. Szczegóły opisuje instrukcja [Synchronizacja selektywna](synchronizacja_selektywna.md).
+
+**Znaczenie ikon w katalogu produktów:**
+
+- Ikona wtyczki („Dodaj do urządzeń sieciowych”) – umożliwia dodanie produktu jako modelu lub egzemplarza jako urządzenia sieciowego do OS.
+- Ikona urządzenia sieciowego („Pokaż w urządzeniach sieciowych”) – informuje o istniejącym powiązaniu produktu lub egzemplarza z OS.
+
+**Uwaga!** Powiązanie produktu z modelem nie powoduje automatycznego dodania jego egzemplarzy do OS ani wszystkich urządzeń danego modelu do MAG. Użytkownik może ewidencjonować wszystkie egzemplarze produktu w MAG, a jedynie wybrane również w OS.
+
+Zmiany określonych danych już powiązanych pozycji są odzwierciedlane w obu kierunkach. Nie oznacza to jednak, że wszystkie mechanizmy synchronizacji są dwukierunkowe: synchronizacja masowa działa wyłącznie w kierunku OS → MAG. Szczegółowe zasady aktualizacji danych oraz usuwania powiązanych pozycji opisuje artykuł [Czym jest synchronizacja?](synchronizacja_wyjasnienie.md).
+
+Dodanie urządzenia do egzemplarzy produktu w MAG nie jest przyjęciem na stan magazynowy – nadal potrzebny jest odpowiedni dokument przyjęcia.
+
+Procedury:
+
+- MAG → OS: [Tworzenie produktu powiązanego z OS](produkt_z_egz_os.md), [Słowniki](slowniki.md) (producenci).
+- OS → MAG: [Synchronizacja selektywna](synchronizacja_selektywna.md), [Synchronizacja masowa](synchronizacja_masowa.md).
 
 ##### Czy muszę tworzyć oddzielne produkty w katalogu produktów dla różnych firm?
 
-Nie. Katalog produktów jest wspólny dla wszystkich firm. Dopiero w momencie tworzenia dokumentu magazynowego określamy jaka ilość, w jakiej cenie jest wydawana z magazynu bądź przyjmowana na magazyn konkretnej firmy.
+Nie. Katalog produktów jest wspólny dla wszystkich firm. Dopiero podczas tworzenia dokumentu magazynowego określamy, jaka ilość produktu i w jakiej cenie jest wydawana z magazynu lub przyjmowana do magazynu konkretnej firmy. Również poszczególne egzemplarze tego samego produktu mogą być ewidencjonowane w różnych firmach, zgodnie z zasadami przyjęcia opisanymi w artykule [Bilans otwarcia](bilans_otwarcia.md).
 
+##### Kiedy warto ewidencjonować poszczególne egzemplarze produktu?
 
-##### Kiedy stosować produkt z egzemplarzami, który nie jest powiązany z OS
+Przykład: prowadzimy sprzedaż popularnego routera „RouterA”, którego nie ewidencjonujemy w urządzeniach sieciowych LMS+. Klient po dwóch dniach zgłasza reklamację routera. Okazuje się jednak, że przyniósł urządzenie tego samego modelu, zakupione w innej firmie, o innym numerze seryjnym.
 
-Przykład: Prowadzimy sprzedaż bardzo popularnego na rynku routera o nazwie 'RouterA'. W urządzeniach sieciowych nie przechowujemy informacji o tych routerach, czyli mamy produkt niepowiązany z OS. Sprzedajemy klientowi 'RouterA' a po 2 dniach klient przychodzi do nas i mówi, że router nie działa. Klient jednak zataił, że nie jest to ten router, który kupił od nas ale jest to router sąsiada który był kupiony w innej firmie. Zgadza się tylko model routera, ale numer seryjny jest inny. W takiej sytuacji:
-- jeśli w magazynie 'RouterA' był produktem bez egzemplarzy nie będziemy mogli stwierdzić jaki numer seryjny został sprzedany dla klienta i dlatego nie jesteśmy zabezpieczeni przed takim oszustwem. Będziemy jedynie wiedzieć że taki produkt sprzedaliśmy.
-- jeśli w magazynie 'RouterA' był produktem z egzemplarzami podczas sprzedaży zostanie zarejestrowany numer seryjny sprzedanego urządzenia i jesteśmy zabezpieczeni przed tego typu oszustwami. Należy jednak pamiętać, żeby w momencie sprzedaży wydrukować WZ z egzemplarzem, bez cen i dać do podpisu dla klienta ponieważ na FV drukowana jest tylko nazwa produktu, a nie pojawia się SN egzemplarza.
+- Jeśli „RouterA” był produktem bez egzemplarzy, wiemy jedynie, że sprzedaliśmy klientowi router tego modelu. Nie możemy na podstawie ewidencji magazynowej ustalić numeru seryjnego sprzedanego urządzenia.
+- Jeśli „RouterA” był produktem z egzemplarzami, podczas sprzedaży rejestrujemy konkretny egzemplarz i możemy zweryfikować jego numer seryjny. Należy pamiętać, aby przy sprzedaży wydrukować dokument WZ z egzemplarzem, bez cen, i przekazać go klientowi do podpisu. Na fakturze drukowana jest bowiem nazwa produktu, a nie numer seryjny egzemplarza.
 
-Generalnie produkt z egzemplarzami stosujemy w momencie kiedy chcemy rejestrować w magazynie operacje na każdym egzemplarzu.
+Ewidencjonowanie egzemplarzy ułatwia zatem weryfikację reklamacji oraz ustalenie [historii operacji magazynowych](historia_dokumentow.md) dotyczących konkretnego urządzenia, niezależnie od tego, czy jest ono powiązane z OS.
 
 ##### Import produktów
 
-Od wersji > 1.9.4 możliwy jest import produktów oraz egzemplarzy produktów z pliku CSV ([Import](import.md))
+W wersjach nowszych niż 1.9.4 dostępny jest [Import](import.md) produktów i egzemplarzy z plików CSV, XLS, ODS i XLSX.
 
-##### Uwagi:
+##### Uwagi
 
-- Usuwanie produktu jest możliwe wyłącznie jeśli nie posiada przypisanych egzemplarzy i cen sprzedaży oraz nie był dodany do dokumentu magazynowego.
-- Usuwanie egzemplarza produktu jest możliwe wyłącznie jeśli nie był dodany do dokumentu magazynowego.
-- Jeśli z MAG usuwamy producenta powiązanego z producentem w OS to jest on usuwany wyłącznie z MAG. Producent w OS pozostaje nieruszony. Taka operacja jedynie usuwa powiązanie.
-- Jeśli z MAG usuwamy produkt powiązany z modelem w OS to jest on usuwany wyłącznie z MAG. Model w OS pozostaje nieruszony. Taka operacja jedynie usuwa powiązanie.
-- Jeśli z MAG usuwamy egzemplarz produktu powiązany z urządzeniem sieciowym w OS to jest on usuwany wyłącznie z MAG. Model w OS pozostaje nieruszony. Taka operacja jedynie usuwa powiązanie.
-- Jeśli producent w WH jest powiązany z OS to zmiana nazwy producenta po stronie WH skutkować będzie zmianami nazwy producenta w OS i na odwrót.
-- Jeśli produkt w WH jest powiązany z modelem w OS to zmiana nazwy produktu po stronie WH skutkować będzie zmianami nazwy modelu w OS i na odwrót.
-- Jeśli egzemplarz produktu w WH jest powiązany z urządzeniem sieciowym w OS to zmiana nazwy i numeru seryjnego egzemplarza produktu po stronie WH skutkować będzie zmianami nazwy i numeru seryjnego urządzenia sieciowego w OS i na odwrót.
-- Unikalność nazwy egzemplarza jest na poziomie produktu tzn. ta sama nazwa egzemplarza nie może być użyta w ramach jednego produktu ale może być użyta dla innego produktu. Zalecane jest jednak utrzymywanie unikalności nazwy egzemplarzy na poziomie całego magazynu.
-- Nazwy producentów, produktów i egzemplarzy w WH są niewrażliwe na wielkość liter np. nazwa 'device' , 'DEVICE' i 'Device' są traktowane jako takie same.
+- Usuwanie produktu jest możliwe wyłącznie wtedy, gdy nie posiada przypisanych egzemplarzy ani cen sprzedaży i nie był dodany do dokumentu magazynowego.
+- Usuwanie egzemplarza produktu jest możliwe wyłącznie wtedy, gdy nie był dodany do dokumentu magazynowego.
+- Symbol produktu nie podlega edycji po zapisaniu produktu. Po wykorzystaniu produktu w dokumentach magazynowych również jego nazwa nie jest dostępna do edycji w MAG.
+- Nazwa egzemplarza musi być unikalna w ramach produktu. Zalecana jest unikalność nazw egzemplarzy w całym magazynie.
+- Nazwy producentów, produktów i egzemplarzy w MAG są niewrażliwe na wielkość liter, np. „device”, „DEVICE” i „Device” są traktowane jako takie same.
